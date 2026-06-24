@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyCLI — 网页版命令行</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="terminal" class="terminal">
+    <div class="titlebar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="title">MyCLI — 网页版命令行</span>
+    </div>
+    <!-- 输出区：所有历史命令和结果都追加到这里 -->
+    <div id="output" class="output"></div>
+    <!-- 输入行：提示符 + 真正的输入框 -->
+    <div class="input-line">
+      <span id="prompt" class="prompt"></span>
+      <input
+        id="cmdline"
+        class="cmdline"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        autofocus
+      />
+    </div>
+  </div>
+
+  <!-- 注意加载顺序：shell.js 先定义命令，terminal.js 负责界面交互 -->
+  <script src="shell.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>
